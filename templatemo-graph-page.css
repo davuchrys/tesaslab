@@ -1,0 +1,53 @@
+/* Minimal extracted/simplified styles adapted from the template
+   to provide layout and visual polish for the TP dashboard.
+   This is intentionally small and self-contained. */
+
+:root{
+  --primary:#00b894;
+  --muted:#6c757d;
+  --bg:#f7f9fc;
+  --card:#ffffff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#222}
+
+/* Navigation */
+#navbar{background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.05);position:sticky;top:0;z-index:10}
+#navbar .nav-container{display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+#navbar .logo{display:flex;align-items:center;text-decoration:none;color:inherit}
+#navbar .logo-icon svg{width:36px;height:36px;margin-right:8px;fill:var(--primary)}
+#navbar .nav-links{list-style:none;margin:0;padding:0;display:flex;gap:12px}
+#navbar .nav-links a{color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:4px}
+#navbar .nav-links a.active, #navbar .nav-links a:hover{background:rgba(0,0,0,0.03);color:#111}
+
+/* Hero small replacement */
+.hero{padding:28px 0}
+.hero .hero-content{display:flex;gap:24px;align-items:center}
+
+/* Cards / Stats */
+.dashboard-container{padding:18px}
+.section-title{margin:0 0 12px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat-card{background:var(--card);padding:14px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.04)}
+.stat-header{display:flex;align-items:center;gap:8px}
+.stat-value{font-weight:700;font-size:1.4rem;margin-top:8px}
+
+/* Table styling */
+.table-wrap{background:transparent}
+.table{background:var(--card);border-radius:6px;overflow:hidden}
+.table thead th{background:linear-gradient(90deg,var(--primary),#00cec9);color:white}
+.table td, .table th{vertical-align:middle}
+
+/* Responsive helpers */
+@media (max-width:720px){
+  #navbar .nav-links{display:none}
+  .hamburger{display:block}
+}
+
+/* small utilities */
+.action-inline{display:inline-block;margin-inline-end:8px}
+.btn{border-radius:6px}
+
+/* Footer */
+footer{padding:16px;text-align:center;color:var(--muted);font-size:13px}
